@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420">
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1F5F9"/>
+      <stop offset=".45" stop-color="#CBD5E1"/>
+      <stop offset="1" stop-color="#8FA0B8"/>
+    </linearGradient>
+    <linearGradient id="spade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6EE7B7"/>
+      <stop offset=".55" stop-color="#48D4D0"/>
+      <stop offset="1" stop-color="#2AA9B8"/>
+    </linearGradient>
+    <radialGradient id="face" cx=".5" cy=".45" r=".75">
+      <stop offset="0" stop-color="#14304A"/>
+      <stop offset=".6" stop-color="#0E2037"/>
+      <stop offset="1" stop-color="#0B1422"/>
+    </radialGradient>
+    <filter id="marble" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.55"/>
+    </filter>
+    <path id="spadeShape" d="M50 4C50 4 8 38 8 62C8 78 23 86 35 81C39 79.500 43 77 45.500 74C44.500 86 40 92 32 97L68 97C60 92 55.500 86 54.500 74C57 77 61 79.500 65 81C77 86 92 78 92 62C92 38 50 4 50 4Z"/>
+    <clipPath id="spadeClip"><use href="#spadeShape"/></clipPath>
+    <g id="corner" fill="none" stroke="url(#silver)" stroke-width="1.6" stroke-linecap="round">
+      <path d="M34 78C34 52 50 36 76 34"/>
+      <path d="M42 72C42 58 52 46 68 44"/>
+      <circle cx="46" cy="50" r="5.500"/>
+      <circle cx="46" cy="50" r="1.600" fill="#48D4D0" stroke="none"/>
+      <path d="M58 40C64 34 74 36 74 44C74 50 68 52 64 49"/>
+      <path d="M36 62C30 66 30 74 36 76" />
+    </g>
+    <g id="fleur" fill="none" stroke="url(#silver)" stroke-width="1.500" stroke-linecap="round">
+      <path d="M150 0L156 7L150 14L144 7Z" fill="#48D4D0" stroke="none"/>
+      <path d="M144 7C132 -2 122 0 118 6C122 10 130 10 136 6"/>
+      <path d="M156 7C168 -2 178 0 182 6C178 10 170 10 164 6"/>
+      <path d="M114 8H96M186 8H204" />
+    </g>
+  </defs>
+
+  <!-- card body -->
+  <rect x="5" y="5" width="290" height="410" rx="22" fill="url(#face)" stroke="url(#silver)" stroke-width="3.500"/>
+  <rect x="17" y="17" width="266" height="386" rx="14" fill="none" stroke="url(#silver)" stroke-width="1.600"/>
+  <rect x="25" y="25" width="250" height="370" rx="9" fill="none" stroke="#48D4D0" stroke-opacity=".75" stroke-width="2.200" stroke-dasharray=".1 5.600" stroke-linecap="round"/>
+
+  <!-- corner flourishes -->
+  <use href="#corner"/>
+  <use href="#corner" transform="translate(300 0) scale(-1 1)"/>
+  <use href="#corner" transform="translate(0 420) scale(1 -1)"/>
+  <use href="#corner" transform="translate(300 420) scale(-1 -1)"/>
+  <use href="#fleur" transform="translate(0 28)"/>
+  <use href="#fleur" transform="translate(0 378)"/>
+
+  <!-- side ornaments -->
+  <g fill="#CBD5E1" opacity=".8">
+    <ellipse cx="38" cy="210" rx="2" ry="4.500"/><ellipse cx="262" cy="210" rx="2" ry="4.500"/>
+    <ellipse cx="38" cy="160" rx="1.500" ry="3.500"/><ellipse cx="262" cy="160" rx="1.500" ry="3.500"/>
+    <ellipse cx="38" cy="260" rx="1.500" ry="3.500"/><ellipse cx="262" cy="260" rx="1.500" ry="3.500"/>
+  </g>
+
+  <!-- index: top-left, mirrored bottom-right -->
+  <g id="idx" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-weight="700" fill="#fff">
+    <text x="49" y="124" font-size="38" text-anchor="middle">A</text>
+    <use href="#spadeShape" transform="translate(37 130) scale(.24)" fill="#fff"/>
+  </g>
+  <use href="#idx" transform="rotate(180 150 210)"/>
+
+  <!-- centre medallion -->
+  <circle cx="150" cy="208" r="104" fill="none" stroke="#CBD5E1" stroke-opacity=".55" stroke-width="7" stroke-dasharray="1.500 11.500"/>
+  <circle cx="150" cy="208" r="93" fill="#0B1422" fill-opacity=".55" stroke="url(#silver)" stroke-width="2.200"/>
+  <circle cx="150" cy="208" r="86" fill="none" stroke="#48D4D0" stroke-opacity=".7" stroke-width="1"/>
+
+  <!-- glowing marble spade -->
+  <g transform="translate(150 211) scale(1.12) translate(-50 -52)">
+    <use href="#spadeShape" fill="url(#spade)"/>
+    <g clip-path="url(#spadeClip)">
+      <rect x="0" y="0" width="100" height="100" filter="url(#marble)" opacity=".75"/>
+      <ellipse cx="38" cy="38" rx="22" ry="14" fill="#fff" opacity=".22" transform="rotate(-25 38 38)"/>
+    </g>
+    <use href="#spadeShape" fill="none" stroke="url(#silver)" stroke-width="3"/>
+    <use href="#spadeShape" fill="none" stroke="#0B1422" stroke-opacity=".55" stroke-width=".8" transform="translate(50 52) scale(.9) translate(-50 -52)"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="150" y="362" text-anchor="middle" font-family="'JetBrains Mono','Courier New',monospace" font-size="9.500" letter-spacing="2.600" fill="#CBD5E1">ROYAL · VIP CLUB</text>
+</svg>

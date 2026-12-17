@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420">
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1F5F9"/><stop offset=".45" stop-color="#CBD5E1"/><stop offset="1" stop-color="#8FA0B8"/>
+    </linearGradient>
+    <linearGradient id="spade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6EE7B7"/><stop offset="1" stop-color="#2AA9B8"/>
+    </linearGradient>
+    <radialGradient id="face" cx=".5" cy=".5" r=".75">
+      <stop offset="0" stop-color="#14304A"/><stop offset="1" stop-color="#0B1422"/>
+    </radialGradient>
+    <pattern id="lattice" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 13H26M13 0V26" stroke="#48D4D0" stroke-opacity=".28" stroke-width="1"/>
+      <circle cx="13" cy="13" r="2" fill="#48D4D0" fill-opacity=".35"/>
+    </pattern>
+    <path id="sp" d="M50 4C50 4 8 38 8 62C8 78 23 86 35 81C39 79.500 43 77 45.500 74C44.500 86 40 92 32 97L68 97C60 92 55.500 86 54.500 74C57 77 61 79.500 65 81C77 86 92 78 92 62C92 38 50 4 50 4Z"/>
+  </defs>
+  <rect x="5" y="5" width="290" height="410" rx="22" fill="url(#face)" stroke="url(#silver)" stroke-width="3.500"/>
+  <rect x="17" y="17" width="266" height="386" rx="14" fill="url(#lattice)" stroke="url(#silver)" stroke-width="1.600"/>
+  <rect x="25" y="25" width="250" height="370" rx="9" fill="none" stroke="#48D4D0" stroke-opacity=".75" stroke-width="2.200" stroke-dasharray=".1 5.600" stroke-linecap="round"/>
+  <circle cx="150" cy="210" r="70" fill="#0B1422" stroke="url(#silver)" stroke-width="2.500"/>
+  <circle cx="150" cy="210" r="63" fill="none" stroke="#48D4D0" stroke-opacity=".7"/>
+  <g transform="translate(150 212) scale(.7) translate(-50 -52)">
+    <use href="#sp" fill="url(#spade)" stroke="url(#silver)" stroke-width="3"/>
+  </g>
+</svg>
