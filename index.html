@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Royal Poker Mania | VIP Club Texas Hold'em</title>
+  <meta name="description" content="Royal Poker Mania — a free play-money Texas Hold'em table. Take a seat at the VIP club and play against four rivals. No real money, no ads.">
+  <meta name="theme-color" content="#0B1422">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Royal Poker">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Royal Poker Mania | VIP Club Texas Hold'em">
+  <meta property="og:description" content="Free play-money Texas Hold'em. Take a seat at the VIP club.">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" as="image" href="assets/ace-card.svg">
+</head>
+<body>
+
+  <!-- ============ SPLASH ============ -->
+  <section id="splash" aria-label="Welcome to Royal Poker Mania">
+    <div class="mist" aria-hidden="true"></div>
+    <canvas id="sparks" aria-hidden="true"></canvas>
+
+    <div class="splash-inner">
+      <div class="stage" aria-hidden="true">
+        <div class="halo"></div>
+        <div class="floor-glow"></div>
+        <div class="float">
+          <div class="card3d">
+            <div class="face front"><img src="assets/ace-card.svg" alt="" draggable="false"></div>
+            <div class="face back"><img src="assets/card-back.svg" alt="" draggable="false"></div>
+            <div class="edge"></div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="logo">
+        <span class="l1">ROYAL</span>
+        <span class="l2">POKER MANIA</span>
+      </h1>
+      <p class="tagline">VIP CLUB &nbsp;·&nbsp; PLAY-MONEY TEXAS HOLD'EM</p>
+
+      <div class="loader" id="loader" aria-hidden="true"><i></i></div>
+      <button id="enter" class="btn-enter" disabled>
+        <span class="lbl">Shuffling the deck…</span>
+      </button>
+    </div>
+
+    <footer class="splash-foot">Powered by Code-SA™ &nbsp;·&nbsp; Play-money only &nbsp;·&nbsp; No real-money gambling</footer>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <main id="app" hidden>
+    <header class="topbar">
+      <div class="brand"><img src="assets/icon.svg" alt="" width="28" height="28"><b>Royal Poker Mania</b></div>
+      <div class="top-actions">
+        <span class="hand-no mono" id="handNo">Hand #0</span>
+        <button class="chip-btn" id="btnLog" title="Hand log">Log</button>
+        <button class="chip-btn" id="btnHelp" title="Hand rankings">Hands</button>
+        <button class="chip-btn" id="btnLeave" title="Back to start">Leave</button>
+      </div>
+    </header>
+
+    <div class="table-wrap">
+      <div class="table" id="table">
+        <div class="rim"></div>
+        <div class="felt">
+          <div class="felt-logo" aria-hidden="true">ROYAL<br><small>VIP CLUB</small></div>
+        </div>
+        <div class="center">
+          <div class="pot" id="pot" aria-live="polite"><span class="mono">POT</span> <b id="potAmt">0</b></div>
+          <div class="board" id="board"></div>
+          <div class="street mono" id="street"></div>
+        </div>
+        <div id="seats"></div>
+      </div>
+    </div>
+
+    <div class="result" id="result" hidden>
+      <div class="result-card">
+        <div class="result-title" id="resultTitle"></div>
+        <div class="result-sub" id="resultSub"></div>
+        <div class="result-actions" id="resultActions"></div>
+      </div>
+    </div>
+
+    <section class="controls" id="controls" aria-label="Your actions">
+      <div class="raise-panel" id="raisePanel" hidden>
+        <div class="presets">
+          <button data-p="min">Min</button>
+          <button data-p="0.5">½ pot</button>
+          <button data-p="0.75">¾ pot</button>
+          <button data-p="1">Pot</button>
+          <button data-p="max">All-in</button>
+        </div>
+        <div class="slider-row">
+          <input type="range" id="raiseRange" min="0" max="100" step="1" aria-label="Raise amount">
+          <output class="mono" id="raiseOut">0</output>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="act fold" id="bFold" disabled>Fold</button>
+        <button class="act call" id="bCall" disabled>Check</button>
+        <button class="act raise" id="bRaise" disabled>Raise</button>
+      </div>
+      <div class="hint mono" id="hint">Shortcuts: <kbd>F</kbd> fold · <kbd>C</kbd> check/call · <kbd>R</kbd> raise</div>
+    </section>
+  </main>
+
+  <!-- ============ SETUP MODAL ============ -->
+  <div class="modal" id="setup" hidden>
+    <form class="sheet" id="setupForm" autocomplete="off">
+      <h2>Take a seat</h2>
+      <p class="muted">You'll play four rivals at a play-money table. Chips have no cash value.</p>
+      <label>Your name
+        <input id="nameInput" maxlength="14" placeholder="Player" required>
+      </label>
+      <label>Blinds
+        <select id="blindsSel">
+          <option value="10,20">10 / 20 — relaxed</option>
+          <option value="25,50">25 / 50 — standard</option>
+          <option value="50,100">50 / 100 — high-stakes</option>
+        </select>
+      </label>
+      <label>Starting stack
+        <select id="stackSel">
+          <option value="1000">1,000</option>
+          <option value="2000" selected>2,000</option>
+          <option value="5000">5,000</option>
+        </select>
+      </label>
+      <button class="btn-enter" type="submit"><span class="lbl">Deal me in</span></button>
+    </form>
+  </div>
+
+  <!-- ============ LOG / HELP MODALS ============ -->
+  <div class="modal" id="logModal" hidden>
+    <div class="sheet">
+      <h2>Hand log</h2>
+      <ol class="log mono" id="logList"></ol>
+      <button class="btn-ghost" data-close>Close</button>
+    </div>
+  </div>
+  <div class="modal" id="helpModal" hidden>
+    <div class="sheet">
+      <h2>Hand rankings</h2>
+      <ol class="ranks">
+        <li><b>Royal flush</b><span>A K Q J 10, same suit</span></li>
+        <li><b>Straight flush</b><span>Five in a row, same suit</span></li>
+        <li><b>Four of a kind</b><span>Four cards of one rank</span></li>
+        <li><b>Full house</b><span>Three of a kind + a pair</span></li>
+        <li><b>Flush</b><span>Five cards of one suit</span></li>
+        <li><b>Straight</b><span>Five in a row</span></li>
+        <li><b>Three of a kind</b><span>Three cards of one rank</span></li>
+        <li><b>Two pair</b><span>Two different pairs</span></li>
+        <li><b>Pair</b><span>Two cards of one rank</span></li>
+        <li><b>High card</b><span>Nothing else — highest card plays</span></li>
+      </ol>
+      <button class="btn-ghost" data-close>Close</button>
+    </div>
+  </div>
+
+  <noscript><p style="padding:2rem;color:#fff;text-align:center">Royal Poker Mania needs JavaScript to run.</p></noscript>
+
+  <script src="js/engine.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/splash.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

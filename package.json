@@ -1,0 +1,12 @@
+{
+  "name": "royal-poker-mania",
+  "version": "1.0.0",
+  "description": "Royal Poker Mania — free play-money Texas Hold'em with a rotating ace-card splash screen.",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node test/engine.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}
